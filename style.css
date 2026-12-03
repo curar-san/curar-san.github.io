@@ -1168,3 +1168,5 @@ img { max-width: 100%; height: auto; display: block; }
 @media (max-width: 560px) {
   .note-list a { grid-template-columns: 1fr; }
 }
+.note-head { display: flex; align-items: center; gap: clamp(1rem, 3vw, 1.75rem); }
+.note-hilo { flex: none; width: clamp(88px, 22vw, 150px); height: auto; border-radius: 50%; }
