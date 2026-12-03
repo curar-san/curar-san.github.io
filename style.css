@@ -1148,3 +1148,23 @@ img { max-width: 100%; height: auto; display: block; }
   border-top: 1px solid var(--rule);
   width: 100%;
 }
+
+/* ---------- noteの新しい記事（毎日自動で更新） ---------- */
+.note-list { list-style: none; padding: 0; border-top: 1px solid var(--rule); }
+.note-list li { border-bottom: 1px solid var(--rule); }
+.note-list a {
+  display: grid;
+  grid-template-columns: 6.5em 1fr;
+  gap: 0.25rem 1rem;
+  padding: 1rem 0.25rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.note-list a:hover { background: var(--accent-wash); }
+.note-list time { font-family: var(--font-util); font-size: var(--step-small); color: var(--ink-soft); padding-top: 0.2em; }
+.note-list span { line-height: 1.7; }
+.note-list a:hover span { color: var(--accent-ink); }
+@media (max-width: 560px) {
+  .note-list a { grid-template-columns: 1fr; }
+}
