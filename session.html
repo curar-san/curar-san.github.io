@@ -196,5 +196,16 @@
 </footer>
 
 <script src="shindan.js"></script>
+<script>
+// 公式LINEのメニューから来た人（?from=line）は、フォームに最初から入れておく
+// 「受けたいセッション」＝カウンセリング・相談、「話したいこと」＝LINEクーポン
+(function () {
+  if (new URLSearchParams(location.search).get("from") !== "line") return;
+  var f = document.querySelector("#contact iframe.gform");
+  if (!f) return;
+  f.src += "&entry.386012146=" + encodeURIComponent("カウンセリング・相談") +
+           "&entry.1830034850=" + encodeURIComponent("LINEクーポン");
+})();
+</script>
 </body>
 </html>
