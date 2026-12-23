@@ -60,11 +60,11 @@
   const SESSIONS = {
     counseling: {
       name: "カウンセリング・相談",
-      meta: ["60分", "オンライン／対面", "5,000円（初回3,000円）"],
+      meta: ["60分", "オンライン 5,000円（初回3,000円）", "対面 10,000円（初回5,000円）"],
     },
     seitai: {
       name: "整体・からだのケア",
-      meta: ["60分", "対面のみ", "10,000円"],
+      meta: ["約60分", "出張のみ", "20,000円（交通費は別途）"],
     },
   };
 
@@ -102,21 +102,21 @@
       message:
         "気持ちもからだも、両方がんばりすぎている状態かもしれません。まず話して、いまの状態を一緒に整理してから、からだをゆるめていく順番がおすすめです。",
       plan: ["counseling", "seitai"],
-      howto: "どちらを先にするかは、その日のあなたに合わせて変えられます。",
+      howto: "どちらを先にするかは、あなたに合わせて変えられます。",
     },
     comboBodyFirst: {
       type: "こころも、からだも固まっているタイプ",
       message:
         "気持ちもからだも、両方がんばりすぎている状態かもしれません。言葉にするのがしんどいときは、からだを先にゆるめると、あとで話しやすくなります。",
       plan: ["seitai", "counseling"],
-      howto: "どちらを先にするかは、その日のあなたに合わせて変えられます。",
+      howto: "どちらを先にするかは、あなたに合わせて変えられます。",
     },
     bodyOnline: {
       type: "からだから、ゆるめたいタイプ",
       message:
-        "からだがかなりがんばっているようです。整体は対面のみなので、まずはオンラインのカウンセリングで、いまのからだの状態も含めてお話を聴かせてください。",
+        "からだがかなりがんばっているようです。整体は出張のみなので、まずはオンラインのカウンセリングで、いまのからだの状態も含めてお話を聴かせてください。",
       plan: ["counseling"],
-      howto: "対面で受けられるようになったら、整体に切り替えることもできます。",
+      howto: "整体を受けたくなったら、ご希望の場所へ伺います。",
     },
   };
 
@@ -141,7 +141,7 @@
     const mind = score[mindKey];
 
     if (format === "online") {
-      // 整体は対面のみなので、オンライン希望ならカウンセリングに寄せる
+      // 整体は出張のみなので、オンライン希望ならカウンセリングに寄せる
       return score.body > mind ? "bodyOnline" : mindKey;
     }
     if (score.body >= 3 && mind >= 3) {
@@ -215,7 +215,9 @@
         .map((key, i) => {
           const s = SESSIONS[key];
           const order = isCombo ? `<span class="shindan-order">${i === 0 ? "まずは" : "そのあと"}</span>` : "";
-          const meta = s.meta.map((m) => `<span>${escape(m)}</span>`).join("");
+          // 5問目で選んだ受け方の料金だけを出す（どちらでもいい、なら両方）
+          const hidden = { online: "対面", offline: "オンライン" }[answers[4].format];
+          const meta = s.meta.filter((m) => !hidden || !m.startsWith(hidden)).map((m) => `<span>${escape(m)}</span>`).join("");
           return `
             <div class="shindan-session">
               ${order}
