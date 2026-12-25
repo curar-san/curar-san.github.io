@@ -982,6 +982,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* 出だしの文が何段落か続くとき */
 .hero.pagehead p:not([class]) + p:not([class]) { margin-top: 1rem; }
+.pagehead-talk p:not([class]) + p:not([class]) { margin-top: 1rem; }
 
 /* ボッチ社長の二つのかたち */
 .bocchi { display: grid; gap: 1.5rem; margin-bottom: 1.75rem; }
